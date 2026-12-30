@@ -1,0 +1,50 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Windows / Python 3.12
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: 检查误入版本库的忽略文件
+        shell: pwsh
+        run: |
+          $tracked = git ls-files --cached --ignored --exclude-standard
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($tracked) { throw "存在受忽略规则保护的已跟踪文件，请在本机运行 git ls-files -ci --exclude-standard 核查。" }
+      - name: 安装 Ruff
+        run: 'python -m pip install --only-binary=:all: ruff==0.12.12'
+      - name: 代码检查
+        run: python -m ruff check 脚本
+      - name: 格式检查
+        run: python -m ruff format --check 脚本
+      - name: 在隔离环境运行测试
+        shell: pwsh
+        run: |
+          $env:T3CODE_HOME = Join-Path $env:RUNNER_TEMP 't3pack-ci-empty'
+          python -B 脚本/build_t3pack.py --test
