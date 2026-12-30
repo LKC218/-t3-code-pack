@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全问题
+    url: https://github.com/LKC218/-t3-code-pack/security/advisories/new
+    about: 涉及敏感数据、路径越界、误覆盖等情况，请通过 GitHub 私密提交。
