@@ -1,0 +1,47 @@
+# 构建输出和所有本机截图
+/中间产物/
+/交付物/
+/素材/图片/
+/artifacts/
+/build/
+/dist/
+*.exe
+*.spec
+*.zip
+*.7z
+*.part
+*.lock
+*.log
+
+# 解释器、编辑器和测试缓存
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# T3 数据、导出文件和个人配置
+.t3/
+userdata/
+worktrees/
+T3Pack-*/
+.t3pack-*/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+*.pem
+*.pfx
+*.key
+*.token
+/项目/
+/对话/
+/T3/
+/manifest.json
+/迁移说明.txt
